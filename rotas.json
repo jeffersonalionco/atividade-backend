@@ -1,0 +1,171 @@
+{
+    "info": {
+      "name": "Microblog Jefferson - Unipar",
+      "_postman_id": "c2f6cc71-4f28-49a4-9f3f-collection-microblog",
+      "description": "API do microblog (usuarios, posts, curtidas) com exemplos.",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+      { "key": "baseUrl", "value": "http://localhost:8080/api" },
+      { "key": "usuarioId", "value": "1" },
+      { "key": "postId", "value": "1" }
+    ],
+    "item": [
+      {
+        "name": "Usuarios",
+        "item": [
+          {
+            "name": "Criar usuário",
+            "request": {
+              "method": "POST",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "url": { "raw": "{{baseUrl}}/usuarios", "host": ["{{baseUrl}}"], "path": ["usuarios"] },
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"nome\": \"Jefferson\",\n  \"username\": \"admin\"\n}"
+              }
+            }
+          },
+          {
+            "name": "Listar usuários",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/usuarios", "host": ["{{baseUrl}}"], "path": ["usuarios"] } }
+          },
+          {
+            "name": "Buscar usuário por ID",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/usuarios/{{usuarioId}}", "host": ["{{baseUrl}}"], "path": ["usuarios", "{{usuarioId}}"] } }
+          },
+          {
+            "name": "Buscar usuário por username",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/usuarios/username/admin", "host": ["{{baseUrl}}"], "path": ["usuarios", "username", "admin"] } }
+          },
+          {
+            "name": "Atualizar usuário",
+            "request": {
+              "method": "PUT",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "url": { "raw": "{{baseUrl}}/usuarios", "host": ["{{baseUrl}}"], "path": ["usuarios"] },
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"id\": {{usuarioId}},\n  \"nome\": \"Jefferson Atualizado\",\n  \"username\": \"admin\"\n}"
+              }
+            }
+          },
+          {
+            "name": "Username disponível?",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/usuarios/username-disponivel/novo_user", "host": ["{{baseUrl}}"], "path": ["usuarios", "username-disponivel", "novo_user"] } }
+          },
+          {
+            "name": "Buscar usuários por nome (contains)",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/usuarios/buscar?nome=Jeff", "host": ["{{baseUrl}}"], "path": ["usuarios", "buscar"], "query": [{ "key": "nome", "value": "Jeff" }] } }
+          },
+          {
+            "name": "Estatísticas do usuário",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/usuarios/{{usuarioId}}/estatisticas", "host": ["{{baseUrl}}"], "path": ["usuarios", "{{usuarioId}}", "estatisticas"] } }
+          }
+        ]
+      },
+      {
+        "name": "Posts",
+        "item": [
+          {
+            "name": "Criar post",
+            "request": {
+              "method": "POST",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "url": { "raw": "{{baseUrl}}/posts", "host": ["{{baseUrl}}"], "path": ["posts"] },
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"conteudo\": \"Meu primeiro post no microblog!\",\n  \"autor\": { \"id\": {{usuarioId}} }\n}"
+              }
+            }
+          },
+          {
+            "name": "Listar posts (cronológico)",
+            "request": {
+              "method": "GET",
+              "url": { "raw": "{{baseUrl}}/posts/cronologico?page=0&size=50", "host": ["{{baseUrl}}"], "path": ["posts", "cronologico"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "50" }] }
+            }
+          },
+          {
+            "name": "Listar posts (relevância)",
+            "request": {
+              "method": "GET",
+              "url": { "raw": "{{baseUrl}}/posts/relevancia?page=0&size=50", "host": ["{{baseUrl}}"], "path": ["posts", "relevancia"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "50" }] }
+            }
+          },
+          {
+            "name": "Buscar post por ID",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/posts/{{postId}}", "host": ["{{baseUrl}}"], "path": ["posts", "{{postId}}"] } }
+          },
+          {
+            "name": "Listar posts por autor",
+            "request": {
+              "method": "GET",
+              "url": { "raw": "{{baseUrl}}/posts/autor/{{usuarioId}}?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["posts", "autor", "{{usuarioId}}"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "10" }] }
+            }
+          },
+          {
+            "name": "Buscar posts por conteúdo",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/posts/buscar?conteudo=unipar&page=0&size=10", "host": ["{{baseUrl}}"], "path": ["posts", "buscar"], "query": [{ "key": "conteudo", "value": "unipar" }, { "key": "page", "value": "0" }, { "key": "size", "value": "10" }] } }
+          },
+          {
+            "name": "Post mais curtido",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/posts/mais-curtido", "host": ["{{baseUrl}}"], "path": ["posts", "mais-curtido"] } }
+          },
+          {
+            "name": "Posts populares (minLikes)",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/posts/populares?minLikes=5&page=0&size=10", "host": ["{{baseUrl}}"], "path": ["posts", "populares"], "query": [{ "key": "minLikes", "value": "5" }, { "key": "page", "value": "0" }, { "key": "size", "value": "10" }] } }
+          },
+          {
+            "name": "Estatísticas do post",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/posts/{{postId}}/estatisticas", "host": ["{{baseUrl}}"], "path": ["posts", "{{postId}}", "estatisticas"] } }
+          }
+        ]
+      },
+      {
+        "name": "Curtidas",
+        "item": [
+          {
+            "name": "Alternar curtida (curtir/descurtir)",
+            "request": {
+              "method": "PUT",
+              "url": { "raw": "{{baseUrl}}/posts/{{postId}}/curtir/{{usuarioId}}", "host": ["{{baseUrl}}"], "path": ["posts", "{{postId}}", "curtir", "{{usuarioId}}"] }
+            }
+          },
+          {
+            "name": "Criar curtida (opcional)",
+            "request": {
+              "method": "POST",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "url": { "raw": "{{baseUrl}}/curtidas", "host": ["{{baseUrl}}"], "path": ["curtidas"] },
+              "body": { "mode": "raw", "raw": "{\n  \"post\": { \"id\": {{postId}} },\n  \"usuario\": { \"id\": {{usuarioId}} }\n}" }
+            }
+          },
+          {
+            "name": "Remover curtida por ID",
+            "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/curtidas/1", "host": ["{{baseUrl}}"], "path": ["curtidas", "1"] } }
+          },
+          {
+            "name": "Curtidas de um post",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/curtidas/post/{{postId}}", "host": ["{{baseUrl}}"], "path": ["curtidas", "post", "{{postId}}"] } }
+          },
+          {
+            "name": "Curtidas de um usuário",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/curtidas/usuario/{{usuarioId}}", "host": ["{{baseUrl}}"], "path": ["curtidas", "usuario", "{{usuarioId}}"] } }
+          },
+          {
+            "name": "Verificar se usuário curtiu o post",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/curtidas/verificar/{{postId}}/{{usuarioId}}", "host": ["{{baseUrl}}"], "path": ["curtidas", "verificar", "{{postId}}", "{{usuarioId}}"] } }
+          },
+          {
+            "name": "Contador de curtidas do post",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/curtidas/contador/{{postId}}", "host": ["{{baseUrl}}"], "path": ["curtidas", "contador", "{{postId}}"] } }
+          },
+          {
+            "name": "Estatísticas de curtidas do usuário",
+            "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/curtidas/estatisticas/{{usuarioId}}", "host": ["{{baseUrl}}"], "path": ["curtidas", "estatisticas", "{{usuarioId}}"] } }
+          }
+        ]
+      }
+    ]
+  }
